@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Fun Friday Group</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Phone Frame -->
+  <div class="phone-container">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-three-quarters"></i>
+      </div>
+    </div>
+
+    <!-- Login Content -->
+    <div class="login-container">
+      <div class="login-header">
+        <div class="app-logo">
+          <i class="fas fa-comments"></i>
+        </div>
+        <h1>Fun Friday Group</h1>
+        <p>Choose how you want to join the chat</p>
+      </div>
+
+      <div class="login-options">
+        <!-- Anonymous Login -->
+        <button class="login-option anonymous-option" onclick="loginAsAnonymous()">
+          <div class="option-icon">
+            <i class="fas fa-user-secret"></i>
+          </div>
+          <div class="option-content">
+            <h3>Join as Anonymous</h3>
+            <p>Chat without revealing your identity</p>
+          </div>
+          <div class="option-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </button>
+
+        <!-- User Login -->
+        <button class="login-option user-option" onclick="showUserLogin()">
+          <div class="option-icon">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="option-content">
+            <h3>Login as User</h3>
+            <p>Chat with your name and profile</p>
+          </div>
+          <div class="option-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </button>
+
+        <!-- Multi-User Login -->
+        <button class="login-option multi-user-option" onclick="showMultiUserLogin()">
+          <div class="option-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="option-content">
+            <h3>Multi-User Mode</h3>
+            <p>Join as multiple users to test chat</p>
+          </div>
+          <div class="option-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </button>
+      </div>
+
+      <!-- User Login Form (Hidden by default) -->
+      <div class="user-login-form" id="userLoginForm" style="display: none;">
+        <div class="form-header">
+          <button class="back-to-options" onclick="hideUserLogin()">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <h2>Login as User</h2>
+        </div>
+        
+        <div class="form-content">
+          <div class="input-group">
+            <label for="username">Your Name</label>
+            <input type="text" id="username" placeholder="Enter your name" />
+          </div>
+          
+          <div class="input-group">
+            <label for="userAvatar">Profile Picture (Optional)</label>
+            <input type="file" id="userAvatar" accept="image/*" />
+            <div class="avatar-preview" id="avatarPreview"></div>
+          </div>
+          
+          <button class="login-btn" onclick="loginAsUser()">
+            <i class="fas fa-sign-in-alt"></i>
+            Join Chat
+          </button>
+        </div>
+      </div>
+
+      <!-- Multi-User Login Form (Hidden by default) -->
+      <div class="multi-user-form" id="multiUserForm" style="display: none;">
+        <div class="form-header">
+          <button class="back-to-options" onclick="hideMultiUserLogin()">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <h2>Multi-User Mode</h2>
+        </div>
+        
+        <div class="form-content">
+          <p class="multi-user-description">
+            Create multiple user accounts to test the chat with different users. 
+            Each user will appear as a separate person in the chat.
+          </p>
+          
+          <div class="user-accounts" id="userAccounts">
+            <!-- User accounts will be added here dynamically -->
+          </div>
+          
+          <div class="add-user-section">
+            <h3>Add New User</h3>
+            <div class="input-group">
+              <label for="newUserName">User Name</label>
+              <input type="text" id="newUserName" placeholder="Enter user name" />
+            </div>
+            
+            <div class="input-group">
+              <label for="newUserAvatar">Profile Picture (Optional)</label>
+              <input type="file" id="newUserAvatar" accept="image/*" />
+              <div class="avatar-preview" id="newAvatarPreview"></div>
+            </div>
+            
+            <button class="add-user-btn" onclick="addUser()">
+              <i class="fas fa-plus"></i>
+              Add User
+            </button>
+          </div>
+          
+          <div class="multi-user-actions">
+            <button class="start-chat-btn" onclick="startMultiUserChat()" id="startChatBtn" disabled>
+              <i class="fas fa-comments"></i>
+              Start Chat (Add at least 2 users)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

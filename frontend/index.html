@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fun Friday Group</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Phone Frame -->
+  <div class="phone-container">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-three-quarters"></i>
+      </div>
+    </div>
+
+    <!-- App Header -->
+    <div class="app-header">
+      <button class="back-btn" onclick="goToLogin()">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <div class="group-info">
+        <div class="group-avatar">
+          <i class="fas fa-globe"></i>
+        </div>
+        <span class="group-name">Fun Friday Group</span>
+      </div>
+      <button class="group-settings" onclick="showUserSwitcher()">
+        <i class="fas fa-user-friends"></i>
+      </button>
+    </div>
+
+    <!-- Chat Messages Area -->
+    <div class="chat-container">
+      <div id="chat-window" class="chat-window"></div>
+    </div>
+
+    <!-- Anonymous Status Banner -->
+    <div class="anonymous-banner">
+      <i class="fas fa-user-secret"></i>
+      <span>Now you're appearing as Anonymous!</span>
+      <i class="fas fa-user-secret"></i>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-container">
+        <input type="text" id="messageInput" placeholder="Type a message..." />
+        <div class="input-icons">
+          <button class="icon-btn camera-btn" onclick="triggerPhotoUpload()">
+            <i class="fas fa-camera"></i>
+          </button>
+          <button class="icon-btn attach-btn" onclick="triggerFileUpload()">
+            <i class="fas fa-paperclip"></i>
+          </button>
+        </div>
+        <button id="sendBtn" class="send-btn">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="photoInput" accept="image/*" style="display: none;" />
+    <input type="file" id="fileInput" accept="*/*" style="display: none;" />
+  </div>
+
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

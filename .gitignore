@@ -1,0 +1,32 @@
+# Node.js dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# OS-specific junk
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# IDE/editor configs
+.vscode/
+.idea/
+
+# Build artifacts (if any)
+dist/
+build/
+
+# Frontend cache or temp files
+*.tmp
+*.swp
+
+# Optional: Live Server config
+.settings.json
+
+# Optional: MySQL dump files
+*.sql
